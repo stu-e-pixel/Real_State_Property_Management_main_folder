@@ -57,7 +57,7 @@ const authMiddleware = async (req, res, next) => {
 
     let user;
 
-    // Find user according to role
+    
     if (role === "admin") {
       user = await User.findOne({
         _id: userId,
@@ -95,7 +95,7 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
-    // User not found
+    
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -103,7 +103,7 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
-    // Check status
+    
     if (user.status !== "active") {
       return res.status(403).json({
         success: false,
@@ -111,7 +111,7 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
-    // Store authenticated user
+    
     req.user = user;
 
     next();
